@@ -1,0 +1,57 @@
+<group name="whm">
+
+<rule id="101150" level="12">
+  <match>null user passed to hulk.pm</match>
+  <description>Possible auth bypass attempt (CVE-2026-41940 indicator)</description>
+  <group>cpanel,cve_2026_41940,attack</group>
+</rule>
+<rule id="101151" level="8">
+  <if_group>web</if_group>
+  <match>python-requests</match>
+  <match>2087</match>
+  <description>Possible cPanel exploit tool (python-requests to WHM)</description>
+  <group>cpanel,attack,web</group>
+</rule>
+
+<rule id="101152" level="10">
+  <if_group>web</if_group>
+  <match>POST /login/\?login_only=1</match>
+  <match> 401 </match>
+  <description>cPanel login abuse attempt (possible CVE-2026-41940)</description>
+  <group>cpanel,auth_bypass,attack</group>
+</rule>
+
+<rule id="100260" level="7">
+  <if_group>web</if_group>
+  <match>/cpsess</match>
+  <match>/json-api/</match>
+  <description>WHM session API access (possible hijacked session)</description>
+  <group>cpanel,session,attack</group>
+</rule>
+
+<rule id="100261" level="15">
+  <if_group>web</if_group>
+  <match>/json-api/passwd</match>
+  <description>CRITICAL: WHM API password change attempt</description>
+  <group>cpanel,root_compromise,attack</group>
+</rule>
+
+<rule id="100262" level="15">
+  <if_group>web</if_group>
+  <match>/json-api/passwd</match>
+  <description>CRITICAL: WHM API password change attempt</description>
+  <group>cpanel,root_compromise,attack</group>
+</rule>
+
+<rule id="100263" level="15">
+  <match>Password change successful: initiator=root target_user=root</match>
+  <description>CRITICAL: Root password changed</description>
+  <group>cpanel,root_compromise,attack</group>
+</rule>
+
+<rule id="100264" level="15" frequency="3" timeframe="120">
+  <if_matched_sid>101150,101151,100260</if_matched_sid>
+  <description>CRITICAL: Likely cPanel CVE-2026-41940 exploitation chain</description>
+  <group>cpanel,exploit_chain,critical</group>
+</rule>
+</group>
